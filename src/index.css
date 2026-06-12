@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   Base
+   ========================================================= */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply font-sans bg-cream text-coffee-900 antialiased;
+    margin: 0;
+    min-height: 100vh;
+    background-image: radial-gradient(1200px 600px at 100% -10%, rgba(185, 119, 47, 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    @apply text-cream;
+    background-color: #0f0f12;
+    background-image: radial-gradient(1200px 600px at 100% -10%, rgba(185, 119, 47, 0.07), transparent 60%);
+  }
+  html[dir='rtl'] body {
+    @apply font-arabic;
+  }
+  ::selection {
+    background: rgba(185, 119, 47, 0.25);
+  }
+}
+
+/* =========================================================
+   Semantic surfaces / text (dark-aware via inheritance)
+   ========================================================= */
+@layer components {
+  .text-muted {
+    @apply text-coffee-light;
+  }
+  .dark .text-muted {
+    color: #9a9aa3;
+  }
+
+  .surface {
+    @apply bg-white;
+  }
+  .dark .surface {
+    background-color: #1a1a1e;
+  }
+
+  .soft {
+    @apply bg-sand;
+  }
+  .dark .soft {
+    background-color: #27272d;
+  }
+
+  .border-line {
+    border-color: rgba(47, 33, 26, 0.08);
+  }
+  .dark .border-line {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    @apply rounded-2xl border bg-white shadow-card;
+    border-color: rgba(47, 33, 26, 0.06);
+  }
+  .dark .card {
+    background-color: #1a1a1e;
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold
+           transition-all duration-150 active:scale-[0.97] disabled:opacity-50 disabled:active:scale-100 select-none;
+  }
+  .btn-primary {
+    @apply btn text-white shadow-soft;
+    background-image: linear-gradient(135deg, #5a3a20, #4a342a);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-image: linear-gradient(135deg, #6b4630, #5a3a20);
+    @apply shadow-card;
+  }
+  .dark .btn-primary {
+    background-image: linear-gradient(135deg, #d59a52, #b9772f);
+    color: #1b160f;
+  }
+  .dark .btn-primary:hover:not(:disabled) {
+    background-image: linear-gradient(135deg, #e0a965, #c9853a);
+  }
+  .btn-ghost {
+    @apply btn bg-sand text-coffee-800;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    @apply bg-sand/70;
+  }
+  .dark .btn-ghost {
+    background-color: #27272d;
+    color: #f1f1f3;
+  }
+  .dark .btn-ghost:hover:not(:disabled) {
+    background-color: #313139;
+  }
+
+  /* ---------- Inputs ---------- */
+  .input {
+    @apply w-full rounded-xl border bg-white px-4 py-3 text-base text-coffee-900
+           outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15;
+    border-color: rgba(47, 33, 26, 0.14);
+  }
+  .input::placeholder {
+    @apply text-coffee-light/60;
+  }
+  .dark .input {
+    background-color: #151518;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f1f1f3;
+  }
+  .dark .input::placeholder {
+    color: rgba(241, 241, 243, 0.4);
+  }
+  .label {
+    @apply block mb-1.5 text-sm font-semibold text-muted;
+  }
+
+  /* ---------- Chips (category filters) ---------- */
+  .chip {
+    @apply rounded-full px-4 py-2 text-sm font-semibold transition-all duration-150 active:scale-95;
+    background-color: #ece0d3;
+    color: #7a5a49;
+  }
+  .chip:hover {
+    background-color: #e3d3bf;
+  }
+  .dark .chip {
+    background-color: #27272d;
+    color: #cfcfd6;
+  }
+  .dark .chip:hover {
+    background-color: #313139;
+  }
+  .chip-active {
+    @apply text-white shadow-soft;
+    background-image: linear-gradient(135deg, #5a3a20, #4a342a);
+  }
+  .dark .chip-active {
+    background-image: linear-gradient(135deg, #d59a52, #b9772f);
+    color: #1b160f;
+  }
+
+  /* ---------- Nav pills ---------- */
+  .nav-pill {
+    @apply flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-150;
+    color: #7a5a49;
+  }
+  .nav-pill:hover {
+    background-color: rgba(233, 220, 198, 0.6);
+  }
+  .dark .nav-pill {
+    color: #9a9aa3;
+  }
+  .dark .nav-pill:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+  .nav-pill-active {
+    @apply text-white shadow-soft;
+    background-image: linear-gradient(135deg, #5a3a20, #4a342a);
+  }
+  .nav-pill-active:hover {
+    background-image: linear-gradient(135deg, #5a3a20, #4a342a);
+  }
+  .dark .nav-pill-active {
+    background-image: linear-gradient(135deg, #d59a52, #b9772f);
+    color: #1b160f;
+  }
+  .dark .nav-pill-active:hover {
+    background-image: linear-gradient(135deg, #d59a52, #b9772f);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* =========================================================
+   Receipt printing (always light; isolated; single page)
+   On screen the receipt lives off-canvas. When printing we
+   fully remove the app (#root display:none) so the document
+   height collapses to the receipt — no trailing blank pages.
+   ========================================================= */
+#print-root {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+}
+@media print {
+  #root {
+    display: none !important;
+  }
+  #print-root {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+  }
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    background: #fff !important;
+  }
+  @page {
+    margin: 0;
+  }
+}

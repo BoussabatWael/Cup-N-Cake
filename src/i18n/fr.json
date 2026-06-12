@@ -1,0 +1,148 @@
+{
+  "app": {
+    "name": "Cup N Cake",
+    "tagline": "Café & Gourmandise"
+  },
+  "nav": {
+    "caisse": "Caisse",
+    "today": "Commandes du jour",
+    "closing": "Clôture",
+    "history": "Historique",
+    "settings": "Paramètres",
+    "logout": "Déconnexion"
+  },
+  "common": {
+    "currency": "TND",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "confirm": "Confirmer",
+    "back": "Retour",
+    "total": "Total",
+    "loading": "Chargement…",
+    "language": "Langue"
+  },
+  "login": {
+    "title": "Connexion",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "forgot": "Mot de passe oublié ?",
+    "error": "E-mail ou mot de passe incorrect.",
+    "signingIn": "Connexion en cours…"
+  },
+  "forgot": {
+    "title": "Réinitialiser le mot de passe",
+    "intro": "Entrez votre e-mail. Nous vous enverrons un lien pour créer un nouveau mot de passe.",
+    "submit": "Envoyer le lien",
+    "sent": "Si un compte existe, un e-mail vient d'être envoyé.",
+    "backToLogin": "Retour à la connexion"
+  },
+  "reset": {
+    "title": "Nouveau mot de passe",
+    "submit": "Enregistrer le mot de passe",
+    "done": "Mot de passe mis à jour."
+  },
+  "config": {
+    "title": "Configuration requise",
+    "body": "L'application n'est pas encore reliée à la base de données. Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY dans le fichier .env.local."
+  },
+  "cat": {
+    "chaud": "Chaud",
+    "the": "Thé",
+    "froid": "Froid",
+    "viennoiserie": "Viennoiseries",
+    "offre": "Offre"
+  },
+  "caisse": {
+    "title": "Nouvelle commande",
+    "all": "Tout",
+    "ticket": "Ticket",
+    "empty": "Touchez un produit pour l'ajouter.",
+    "validate": "Valider la commande",
+    "clear": "Vider",
+    "saved": "Commande enregistrée",
+    "saving": "Enregistrement…",
+    "error": "Échec de l'enregistrement. Réessayez.",
+    "receipt": "Reçu"
+  },
+  "today": {
+    "title": "Commandes du jour",
+    "totalDay": "Total du jour",
+    "orders": "commandes",
+    "empty": "Aucune commande aujourd'hui.",
+    "confirmDelete": "Supprimer cette commande ?",
+    "items": "articles",
+    "reprint": "Réimprimer le reçu",
+    "deleted": "Commande supprimée"
+  },
+  "closing": {
+    "title": "Clôture du jour",
+    "sales": "Ventes du jour",
+    "ordersCount": "Commandes",
+    "breakdown": "Détail des ventes",
+    "countedCash": "Montant compté en caisse",
+    "difference": "Écart",
+    "match": "La caisse correspond ✓",
+    "short": "Manque",
+    "over": "Excédent",
+    "save": "Enregistrer la clôture",
+    "saved": "Clôture enregistrée",
+    "alreadyClosed": "Journée déjà clôturée à {{time}}",
+    "noSales": "Aucune vente aujourd'hui.",
+    "qty": "Qté"
+  },
+  "history": {
+    "title": "Historique",
+    "from": "Du",
+    "to": "Au",
+    "show": "Afficher",
+    "day": "Jour",
+    "sales": "Ventes",
+    "ordersShort": "Cmd",
+    "counted": "Compté",
+    "difference": "Écart",
+    "export": "Exporter (CSV)",
+    "empty": "Aucune donnée pour cette période.",
+    "periodTotal": "Total période"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "account": "Compte",
+    "email": "E-mail",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "changePassword": "Changer le mot de passe",
+    "passwordChanged": "Mot de passe modifié",
+    "passwordMismatch": "Les mots de passe ne correspondent pas",
+    "passwordTooShort": "Au moins 6 caractères",
+    "receipt": "Reçu",
+    "shopName": "Nom du commerce",
+    "receiptHeader": "En-tête du reçu",
+    "receiptFooter": "Pied du reçu",
+    "paperWidth": "Largeur du papier",
+    "currency": "Devise",
+    "defaultLanguage": "Langue par défaut",
+    "saveSettings": "Enregistrer les paramètres",
+    "settingsSaved": "Paramètres enregistrés",
+    "menu": "Menu & prix",
+    "addItem": "Ajouter un produit",
+    "newItem": "Nouveau produit",
+    "nameFr": "Nom (français)",
+    "nameAr": "Nom (arabe)",
+    "price": "Prix",
+    "category": "Catégorie",
+    "visible": "Visible",
+    "hidden": "Masqué",
+    "edit": "Modifier",
+    "deactivatedInstead": "Produit utilisé dans des commandes : il a été masqué au lieu d'être supprimé.",
+    "itemSaved": "Produit enregistré",
+    "itemDeleted": "Produit supprimé",
+    "confirmDeleteItem": "Supprimer ce produit ?",
+    "fillNamePrice": "Veuillez renseigner le nom (FR et AR) et un prix supérieur à 0.",
+    "appearance": "Apparence",
+    "theme": "Thème",
+    "light": "Clair",
+    "dark": "Sombre"
+  }
+}

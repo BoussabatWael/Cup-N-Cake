@@ -1,0 +1,148 @@
+{
+  "app": {
+    "name": "Cup N Cake",
+    "tagline": "قهوة وحلويات"
+  },
+  "nav": {
+    "caisse": "الصندوق",
+    "today": "طلبات اليوم",
+    "closing": "إغلاق اليوم",
+    "history": "السجل",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج"
+  },
+  "common": {
+    "currency": "د.ت",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "confirm": "تأكيد",
+    "back": "رجوع",
+    "total": "المجموع",
+    "loading": "جارٍ التحميل…",
+    "language": "اللغة"
+  },
+  "login": {
+    "title": "تسجيل الدخول",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "submit": "دخول",
+    "forgot": "هل نسيت كلمة المرور؟",
+    "error": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "signingIn": "جارٍ تسجيل الدخول…"
+  },
+  "forgot": {
+    "title": "إعادة تعيين كلمة المرور",
+    "intro": "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإنشاء كلمة مرور جديدة.",
+    "submit": "إرسال الرابط",
+    "sent": "إذا كان الحساب موجودًا، فقد تم إرسال بريد إلكتروني للتو.",
+    "backToLogin": "العودة إلى تسجيل الدخول"
+  },
+  "reset": {
+    "title": "كلمة مرور جديدة",
+    "submit": "حفظ كلمة المرور",
+    "done": "تم تحديث كلمة المرور."
+  },
+  "config": {
+    "title": "الإعداد مطلوب",
+    "body": "التطبيق غير متصل بقاعدة البيانات بعد. أدخل VITE_SUPABASE_URL و VITE_SUPABASE_ANON_KEY في ملف .env.local."
+  },
+  "cat": {
+    "chaud": "ساخن",
+    "the": "شاي",
+    "froid": "بارد",
+    "viennoiserie": "مخبوزات",
+    "offre": "عرض"
+  },
+  "caisse": {
+    "title": "طلب جديد",
+    "all": "الكل",
+    "ticket": "التذكرة",
+    "empty": "اضغط على منتج لإضافته.",
+    "validate": "تأكيد الطلب",
+    "clear": "إفراغ",
+    "saved": "تم حفظ الطلب",
+    "saving": "جارٍ الحفظ…",
+    "error": "فشل الحفظ. حاول مرة أخرى.",
+    "receipt": "الإيصال"
+  },
+  "today": {
+    "title": "طلبات اليوم",
+    "totalDay": "مجموع اليوم",
+    "orders": "طلبات",
+    "empty": "لا توجد طلبات اليوم.",
+    "confirmDelete": "حذف هذا الطلب؟",
+    "items": "أصناف",
+    "reprint": "إعادة طباعة الإيصال",
+    "deleted": "تم حذف الطلب"
+  },
+  "closing": {
+    "title": "إغلاق اليوم",
+    "sales": "مبيعات اليوم",
+    "ordersCount": "الطلبات",
+    "breakdown": "تفاصيل المبيعات",
+    "countedCash": "المبلغ المحسوب في الصندوق",
+    "difference": "الفرق",
+    "match": "الصندوق مطابق ✓",
+    "short": "نقص",
+    "over": "زيادة",
+    "save": "حفظ الإغلاق",
+    "saved": "تم حفظ الإغلاق",
+    "alreadyClosed": "تم إغلاق اليوم على الساعة {{time}}",
+    "noSales": "لا توجد مبيعات اليوم.",
+    "qty": "الكمية"
+  },
+  "history": {
+    "title": "السجل",
+    "from": "من",
+    "to": "إلى",
+    "show": "عرض",
+    "day": "اليوم",
+    "sales": "المبيعات",
+    "ordersShort": "طلب",
+    "counted": "المحسوب",
+    "difference": "الفرق",
+    "export": "تصدير (CSV)",
+    "empty": "لا توجد بيانات لهذه الفترة.",
+    "periodTotal": "مجموع الفترة"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "account": "الحساب",
+    "email": "البريد الإلكتروني",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "changePassword": "تغيير كلمة المرور",
+    "passwordChanged": "تم تغيير كلمة المرور",
+    "passwordMismatch": "كلمتا المرور غير متطابقتين",
+    "passwordTooShort": "6 أحرف على الأقل",
+    "receipt": "الإيصال",
+    "shopName": "اسم المحل",
+    "receiptHeader": "ترويسة الإيصال",
+    "receiptFooter": "تذييل الإيصال",
+    "paperWidth": "عرض الورق",
+    "currency": "العملة",
+    "defaultLanguage": "اللغة الافتراضية",
+    "saveSettings": "حفظ الإعدادات",
+    "settingsSaved": "تم حفظ الإعدادات",
+    "menu": "القائمة والأسعار",
+    "addItem": "إضافة منتج",
+    "newItem": "منتج جديد",
+    "nameFr": "الاسم (بالفرنسية)",
+    "nameAr": "الاسم (بالعربية)",
+    "price": "السعر",
+    "category": "الفئة",
+    "visible": "ظاهر",
+    "hidden": "مخفي",
+    "edit": "تعديل",
+    "deactivatedInstead": "المنتج مستعمل في طلبات: تم إخفاؤه بدل حذفه.",
+    "itemSaved": "تم حفظ المنتج",
+    "itemDeleted": "تم حذف المنتج",
+    "confirmDeleteItem": "حذف هذا المنتج؟",
+    "fillNamePrice": "يرجى إدخال الاسم (بالفرنسية والعربية) وسعرًا أكبر من 0.",
+    "appearance": "المظهر",
+    "theme": "الوضع",
+    "light": "فاتح",
+    "dark": "داكن"
+  }
+}
