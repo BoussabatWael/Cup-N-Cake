@@ -2,16 +2,14 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSettings } from '../contexts/SettingsContext'
 import { usePrint } from '../contexts/PrintContext'
-import { useToast } from '../contexts/ToastContext'
-import { fetchTodayOrders, deleteOrder } from '../lib/api'
+import { fetchTodayOrders } from '../lib/api'
 import { formatMoney, formatTime } from '../lib/format'
-import { IconPrinter, IconTrash, IconChevron } from '../components/icons'
+import { IconPrinter, IconChevron } from '../components/icons'
 
 export default function Today() {
   const { t, i18n } = useTranslation()
   const { settings } = useSettings()
   const { printReceipt } = usePrint()
-  const { notify } = useToast()
   const lang = i18n.language
   const currency = settings.currency
 
@@ -49,14 +47,6 @@ export default function Today() {
   useEffect(() => {
     load()
   }, [])
-
-  async function handleDelete(id, e) {
-    e.stopPropagation()
-    if (!window.confirm(t('today.confirmDelete'))) return
-    await deleteOrder(id)
-    setOrders((prev) => prev.filter((o) => o.id !== id))
-    notify(t('today.deleted'), 'success')
-  }
 
   const dayTotal = orders.reduce((s, o) => s + o.total, 0)
 
@@ -115,13 +105,6 @@ export default function Today() {
                     title={t('today.reprint')}
                   >
                     <IconPrinter size={18} />
-                  </button>
-                  <button
-                    onClick={(e) => handleDelete(o.id, e)}
-                    className="grid place-items-center w-9 h-9 rounded-lg text-red-500 hover:bg-red-500/10 transition"
-                    aria-label={t('common.delete')}
-                  >
-                    <IconTrash size={18} />
                   </button>
                 </div>
 
