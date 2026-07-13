@@ -14,7 +14,7 @@ const LockContext = createContext(null)
  * login/logout — the waiter always starts locked out.
  */
 export function LockProvider({ children }) {
-  const { settings } = useSettings()
+  const { settings, loaded } = useSettings()
   const { session } = useAuth()
   const hasPasscode = !!settings.admin_passcode
   const [unlocked, setUnlocked] = useState(false)
@@ -36,6 +36,7 @@ export function LockProvider({ children }) {
 
   const value = {
     hasPasscode,
+    ready: loaded,
     locked: hasPasscode && !unlocked,
     unlocked,
     promptUnlock: () => setModalOpen(true),

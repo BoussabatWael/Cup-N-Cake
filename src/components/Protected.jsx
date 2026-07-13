@@ -5,7 +5,11 @@ import { IconLock } from './icons'
 /** Wraps a route element; shows a lock gate unless the admin code is entered. */
 export default function Protected({ children }) {
   const { t } = useTranslation()
-  const { locked, promptUnlock } = useLock()
+  const { locked, ready, promptUnlock } = useLock()
+
+  // Wait until settings (and thus the passcode) are loaded, so a protected
+  // page is never shown before we know whether it should be locked.
+  if (!ready) return <div className="text-center text-muted py-16">{t('common.loading')}</div>
 
   if (!locked) return children
 
