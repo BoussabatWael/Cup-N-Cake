@@ -12,6 +12,7 @@ create table if not exists public.settings (
   paper_width     text not null default '80mm',   -- '80mm' | '58mm' | 'a4'
   currency        text not null default 'DT',
   default_language text not null default 'fr',     -- 'fr' | 'ar'
+  admin_passcode  text,                            -- SHA-256 hex of the section-lock code (null = sections unprotected)
   constraint settings_single_row check (id = 1)
 );
 insert into public.settings (id) values (1) on conflict (id) do nothing;

@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { useSettings } from '../contexts/SettingsContext'
 import { useTheme } from '../contexts/ThemeContext'
 import { useToast } from '../contexts/ToastContext'
+import { useLock } from '../contexts/LockContext'
 import {
   updateSettings,
   updatePassword,
@@ -14,8 +15,9 @@ import {
 } from '../lib/api'
 import { CATEGORIES } from '../lib/categories'
 import { formatMoney, millimesToDinars, dinarsToMillimes } from '../lib/format'
+import { sha256Hex } from '../lib/crypto'
 import Switch from '../components/Switch'
-import { IconSun, IconMoon, IconPlus, IconTrash } from '../components/icons'
+import { IconSun, IconMoon, IconPlus, IconTrash, IconLock } from '../components/icons'
 
 export default function Settings() {
   const { notify } = useToast()
@@ -23,6 +25,7 @@ export default function Settings() {
     <div className="space-y-4 max-w-2xl mx-auto">
       <AppearanceCard />
       <AccountCard notify={notify} />
+      <AdminCodeCard notify={notify} />
       <ReceiptCard notify={notify} />
       <MenuCard notify={notify} />
     </div>
@@ -97,6 +100,62 @@ function AccountCard({ notify }) {
           <input type="password" className="input" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" />
         </div>
         <button className="btn-primary" disabled={busy || !pw}>{t('settings.changePassword')}</button>
+      </form>
+    </section>
+  )
+}
+
+/* ---------------- Admin section-lock code ---------------- */
+function AdminCodeCard({ notify }) {
+  const { t } = useTranslation()
+  const { settings, refresh } = useSettings()
+  const { forceUnlock } = useLock()
+  const hasCode = !!settings.admin_passcode
+  const [c1, setC1] = useState('')
+  const [c2, setC2] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function submit(e) {
+    e.preventDefault()
+    if (c1.trim().length < 4) return notify(t('settings.codeTooShort'), 'error')
+    if (c1 !== c2) return notify(t('settings.passwordMismatch'), 'error')
+    setBusy(true)
+    try {
+      const hash = await sha256Hex(c1.trim())
+      await updateSettings({ admin_passcode: hash })
+      await refresh()
+      forceUnlock() // keep the admin in, don't lock them out of the page they're on
+      setC1('')
+      setC2('')
+      notify(t('settings.codeUpdated'), 'success')
+    } catch {
+      notify(t('caisse.error'), 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="card p-5">
+      <h2 className="flex items-center gap-2 text-lg font-extrabold">
+        <IconLock size={20} /> {t('settings.adminCode')}
+      </h2>
+      <p className="text-sm text-muted mt-1 mb-4">{t('settings.adminCodeDesc')}</p>
+      {!hasCode && (
+        <p className="rounded-xl soft text-muted text-sm px-3 py-2 mb-3">{t('settings.noCodeYet')}</p>
+      )}
+      <form onSubmit={submit} className="space-y-3">
+        <div>
+          <label className="label">{t('settings.newCode')}</label>
+          <input type="password" inputMode="numeric" className="input" value={c1} onChange={(e) => setC1(e.target.value)} autoComplete="new-password" />
+        </div>
+        <div>
+          <label className="label">{t('settings.confirmCode')}</label>
+          <input type="password" inputMode="numeric" className="input" value={c2} onChange={(e) => setC2(e.target.value)} autoComplete="new-password" />
+        </div>
+        <button className="btn-primary" disabled={busy || !c1}>
+          {hasCode ? t('settings.changeCode') : t('settings.setCode')}
+        </button>
       </form>
     </section>
   )

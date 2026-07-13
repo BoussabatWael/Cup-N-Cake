@@ -4,7 +4,9 @@ import { ToastProvider } from './contexts/ToastContext'
 import { AuthProvider } from './contexts/AuthContext'
 import { SettingsProvider } from './contexts/SettingsContext'
 import { PrintProvider } from './contexts/PrintContext'
+import { LockProvider } from './contexts/LockContext'
 import RequireAuth from './components/RequireAuth'
+import Protected from './components/Protected'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import ForgotPassword from './pages/ForgotPassword'
@@ -22,29 +24,31 @@ export default function App() {
         <AuthProvider>
           <SettingsProvider>
             <PrintProvider>
-              <BrowserRouter>
-                <Routes>
-                  <Route path="/login" element={<Login />} />
-                  <Route path="/forgot" element={<ForgotPassword />} />
-                  <Route path="/reset" element={<ResetPassword />} />
+              <LockProvider>
+                <BrowserRouter>
+                  <Routes>
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/forgot" element={<ForgotPassword />} />
+                    <Route path="/reset" element={<ResetPassword />} />
 
-                  <Route
-                    element={
-                      <RequireAuth>
-                        <Layout />
-                      </RequireAuth>
-                    }
-                  >
-                    <Route path="/caisse" element={<Caisse />} />
-                    <Route path="/today" element={<Today />} />
-                    <Route path="/closing" element={<Closing />} />
-                    <Route path="/history" element={<History />} />
-                    <Route path="/settings" element={<Settings />} />
-                  </Route>
+                    <Route
+                      element={
+                        <RequireAuth>
+                          <Layout />
+                        </RequireAuth>
+                      }
+                    >
+                      <Route path="/caisse" element={<Caisse />} />
+                      <Route path="/today" element={<Protected><Today /></Protected>} />
+                      <Route path="/closing" element={<Protected><Closing /></Protected>} />
+                      <Route path="/history" element={<Protected><History /></Protected>} />
+                      <Route path="/settings" element={<Protected><Settings /></Protected>} />
+                    </Route>
 
-                  <Route path="*" element={<Navigate to="/caisse" replace />} />
-                </Routes>
-              </BrowserRouter>
+                    <Route path="*" element={<Navigate to="/caisse" replace />} />
+                  </Routes>
+                </BrowserRouter>
+              </LockProvider>
             </PrintProvider>
           </SettingsProvider>
         </AuthProvider>

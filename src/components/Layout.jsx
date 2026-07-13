@@ -1,9 +1,19 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../contexts/AuthContext'
+import { useLock } from '../contexts/LockContext'
 import Brand from './Brand'
 import LanguageToggle from './LanguageToggle'
-import { IconCaisse, IconToday, IconClosing, IconHistory, IconSettings, IconLogout } from './icons'
+import {
+  IconCaisse,
+  IconToday,
+  IconClosing,
+  IconHistory,
+  IconSettings,
+  IconLogout,
+  IconLock,
+  IconLockOpen,
+} from './icons'
 
 const NAV = [
   { to: '/caisse', key: 'caisse', Icon: IconCaisse },
@@ -16,6 +26,7 @@ const NAV = [
 export default function Layout() {
   const { t } = useTranslation()
   const { signOut } = useAuth()
+  const { hasPasscode, unlocked, lock, promptUnlock } = useLock()
   const navigate = useNavigate()
 
   async function handleLogout() {
@@ -32,6 +43,18 @@ export default function Layout() {
             <Brand />
             <div className="flex items-center gap-2">
               <LanguageToggle />
+              {hasPasscode && (
+                <button
+                  onClick={unlocked ? lock : promptUnlock}
+                  className={`grid place-items-center h-10 w-10 rounded-xl soft transition hover:opacity-80 ${
+                    unlocked ? 'text-accent' : 'text-muted'
+                  }`}
+                  aria-label={unlocked ? t('lock.lockBtn') : t('lock.unlockBtn')}
+                  title={unlocked ? t('lock.lockBtn') : t('lock.unlockBtn')}
+                >
+                  {unlocked ? <IconLockOpen size={20} /> : <IconLock size={20} />}
+                </button>
+              )}
               <button
                 onClick={handleLogout}
                 className="grid place-items-center h-10 w-10 rounded-xl soft text-muted hover:opacity-80 transition"
